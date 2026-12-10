@@ -246,10 +246,12 @@ button.pay-cta{border:0;width:100%;font:inherit;cursor:pointer;text-align:center
 .pm{display:flex;flex-direction:column;align-items:center;gap:7px;background:#fff;border:2px solid var(--terra);border-radius:18px;padding:13px 6px 10px;cursor:pointer;font:inherit;color:var(--brown);box-shadow:0 6px 16px rgba(178,92,44,.2);transition:transform .15s,box-shadow .15s;text-decoration:none}
 .pm:hover,.pm:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(178,92,44,.3)}
 .pm-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:800}
-.pm-card{background:#EEF0FB}.pm-card svg{width:34px;height:34px}
+.pm-card{background:#EEF0FB;display:flex;align-items:center;justify-content:center;gap:1px}.pm-card svg{width:25px;height:25px}.pm-card i{font-style:normal;font-size:21px;line-height:1}
 .pm-bit{background:#00343D;color:#3DE8F5;font-size:21px;letter-spacing:.01em}
 .pm-pbx{background:#0072FF}.pm-pbx b{color:#fff;font-size:30px;line-height:1}
-.pm-t{font-size:15.5px;font-weight:800}
+.pm-t{font-size:15.5px;font-weight:800;line-height:1.25}
+.pm-s{font-size:11px;font-weight:700;color:var(--terra-dark);margin-top:-5px;white-space:nowrap}
+.pay-methods{align-items:stretch}
 #payFrame[hidden]{display:none}
 #thanksModal:not(.wa-ok) .x{display:none}
 .wa-confirm.big.sent{background:none;border:0;box-shadow:none;padding:0;margin:6px auto 0}
@@ -260,6 +262,7 @@ button.pay-cta{border:0;width:100%;font:inherit;cursor:pointer;text-align:center
 .check-row{display:flex;gap:10px;align-items:flex-start;margin-top:16px}
 .check-row input{width:22px;height:22px;margin-top:4px;accent-color:var(--terra);flex:none}
 .check-row label{font-size:15.5px}
+.confirm-line{text-align:center;font-size:15.5px;color:var(--brown2);margin:14px 0 2px;line-height:1.6}
 
 /* ---------- Carousel ---------- */
 .caro-wrap{position:relative;margin-top:28px}
@@ -546,34 +549,18 @@ footer .links{margin-top:14px;font-size:14px;color:var(--sand-deep)}
         </div><p class="err">בחרו את אפשרות ההשתתפות המתאימה לכם</p></div>
         <div id="otherAmountWrap"><label class="f" for="otherAmount">הסכום שלי (₪)</label><input type="number" id="otherAmount" min="1" inputmode="numeric"></div>
         <div id="extraAmountWrap"><label class="f" for="extraAmount">הסכום הכולל (₪) <small>למשל: 100 = ההשתתפות שלי + השתתפות עבור אורח נוסף</small></label><input type="number" id="extraAmount" min="1" inputmode="numeric"></div>
-        <p class="pay-note">ההשתתפות הינה סמלית 💛 בתשלום באשראי נשלחת קבלה מוכרת למס (סעיף 46א׳)</p>
+        <p class="pay-note">ההשתתפות הינה סמלית 💛</p>
         <div class="pay-frame" id="payFrame" hidden>
           <p class="pay-head"><b>💛 בוחרים איך להשתתף</b></p>
           <div class="pay-methods" role="group" aria-label="אפשרויות תשלום">
-            <button type="button" class="pm" onclick="payAndRegister('grow')"><span class="pm-ic pm-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#5C6BC0"/><rect x="2" y="8" width="20" height="3.2" fill="#3949AB"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#fff"/></svg></span><span class="pm-t">אשראי</span></button>
+            <button type="button" class="pm" onclick="payAndRegister('grow')"><span class="pm-ic pm-card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#5C6BC0"/><rect x="2" y="8" width="20" height="3.2" fill="#3949AB"/><rect x="5" y="14" width="6" height="2" rx="1" fill="#fff"/></svg><i aria-hidden="true">🧾</i></span><span class="pm-t">אשראי וקבלה</span></button>
             <button type="button" class="pm" onclick="payAndRegister('bit')"><span class="pm-ic pm-bit">bit</span><span class="pm-t">ביט</span></button>
             <button type="button" class="pm" onclick="payAndRegister('paybox')"><span class="pm-ic pm-pbx"><b>P</b></span><span class="pm-t">PayBox</span></button>
-          </div>
-          <p class="pay-strong">🔒 אשראי: דף תשלום מאובטח (GROW), והקבלה נשלחת אוטומטית למייל</p>
-          <p class="pay-hint">הלחיצה שומרת לכם את המקום ופותחת את עמוד התשלום. בלי השתתפות? סמנו "כרגע לא יכול/ה" ולחצו למטה "שמרו לי מקום".</p>
-          <button type="button" class="bank-toggle" onclick="var p=document.getElementById('bankPanel');p.hidden=!p.hidden;this.setAttribute('aria-expanded',!p.hidden)" aria-expanded="false" aria-controls="bankPanel">🏦 מעדיפים העברה בנקאית? לחצו כאן</button>
-          <div id="bankPanel" class="bank-panel" hidden>
-            <div class="bank-lines">
-              <div><b>לזכות:</b> עמותת בית חב"ד ערבה</div>
-              <div><b>בנק:</b> דיסקונט (11)</div>
-              <div><b>סניף:</b> 517</div>
-              <div><b>חשבון:</b> <span dir="ltr">135441023</span></div>
-            </div>
-            <button type="button" class="bank-copy" onclick="navigator.clipboard.writeText('עמותת בית חב\'ד ערבה · בנק דיסקונט (11) · סניף 517 · חשבון 135441023').then(()=>{this.textContent='✓ הועתק!';setTimeout(()=>this.textContent='📋 העתקת פרטי החשבון',2200)})">📋 העתקת פרטי החשבון</button>
           </div>
         </div>
 
         <p style="text-align:center;font-family:'Frank Ruhl Libre',serif;font-size:18.5px;color:var(--terra-dark);margin:26px 0 6px">מחכים לכם בשמחה — לשבת רוחנית מלאת חוויות ומנוחה! 💛</p>
-        <div class="check-row" id="f-confirm">
-          <input type="checkbox" id="confirm">
-          <label for="confirm"><b>מאשר/ת הגעה</b> — אנחנו מחכים לכם בשמחה ומכינים לפי מספר הנרשמים. אם התוכניות משתנות, פשוט שלחו לנו וואטסאפ.</label>
-        </div>
-        <p class="err" id="err-confirm" style="margin-top:4px">כדי שנשמור מקום — סמנו את אישור ההגעה</p>
+        <p class="confirm-line">הלחיצה למטה מאשרת את הגעתכם. אם התוכניות משתנות, פשוט שלחו לנו וואטסאפ.</p>
 
         <div class="nav-row">
           <button type="button" class="btn sec-btn" onclick="goStep(3)">→ חזרה</button>
@@ -764,7 +751,18 @@ function goStep(n){
   document.querySelectorAll('.progress i').forEach(function(el, i){ el.classList.toggle('on', i < n); });
   cur = n;
   if (n === 4){ updateSuggested(); updateSubmitText(); }
-  document.getElementById('form').scrollIntoView({ behavior:'smooth', block:'start' });
+  stepToTop();
+}
+/* 11/12/2026 לבקשת חני: כל שלב נפתח מראשו, מתחת לכותרת הקבועה. גלילה חלקה נקטעה בטלפון כשהמקלדת נסגרה, לכן קפיצה ישירה שחוזרת פעמיים */
+function stepToTop(){
+  try { if (document.activeElement && document.activeElement.blur && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) document.activeElement.blur(); } catch(e){}
+  function go(){
+    var pr = document.querySelector('.progress') || document.getElementById('form'); if (!pr) return;
+    var hd = document.querySelector('header.top'), hh = hd ? hd.getBoundingClientRect().height : 0;
+    var y = Math.max(0, pr.getBoundingClientRect().top + window.pageYOffset - hh - 12);
+    try { window.scrollTo({ top: y, behavior: 'instant' }); } catch(e){ window.scrollTo(0, y); }
+  }
+  go(); setTimeout(go, 150); setTimeout(go, 500);
 }
 function validate(step){
   var ok = true;
@@ -865,9 +863,7 @@ function payAndRegister(method){
 document.getElementById('regForm').addEventListener('submit', function(ev){
   ev.preventDefault();
   for (var st = 1; st <= 4; st++){ if (!validate(st)){ cur = st; goStep(st); return; } }
-  var conf = document.getElementById('confirm').checked;
-  document.getElementById('err-confirm').style.display = conf ? 'none' : 'block';
-  if (!conf){ document.getElementById('f-confirm').scrollIntoView({ behavior:'smooth', block:'center' }); return; }
+  /* 11/12/2026 לבקשת חני: בלי תיבת סימון. הלחיצה היא אישור ההגעה, והאישור כתוב בהודעת הוואטסאפ */
 
   var sh = selectedShabbat();
   var pay = (document.querySelector('input[name=pay]:checked')||{}).value || 'none';
@@ -920,7 +916,7 @@ function regSummary(d){
     'טלפון: ' + d.phone
   ];
   if (d.gender) parts.unshift(d.gender);
-  if (Number(d.amount) > 0) parts.push('השתתפות: ' + d.amount + ' ₪' + (lastPayVia && PAY[lastPayVia] ? ' (' + PAY[lastPayVia].label + ')' : ''));
+  if (Number(d.amount) > 0) parts.push('השתתפות: ' + d.amount + ' ₪');
   if (d.notes) parts.push('הערות: ' + d.notes);
   return parts.join(' · ');
 }
@@ -980,7 +976,8 @@ function waUrlFor(name, sh){
   var dTxt = '';
   if (sh && sh.date){ var dd = sh.date; dTxt = ' (' + dd.getDate() + '.' + (dd.getMonth()+1) + '.' + dd.getFullYear() + ')'; }
   var fullName = lastReg ? (lastReg.firstName + ' ' + lastReg.lastName).trim() : name;
-  var waMsg = 'היי חני! זה ' + fullName + ' — נרשמתי לשבת' + ((sh && sh.name !== 'שבת') ? ' ' + sh.name : '') + dTxt + ' 💛'
+  var g = lastReg ? lastReg.gender : '', okTxt = g === 'בת' ? 'מאשרת' : g === 'בן' ? 'מאשר' : 'מאשר/ת';
+  var waMsg = 'היי חני! זה ' + fullName + ', ' + okTxt + ' הגעה לשבת' + ((sh && sh.name !== 'שבת') ? ' ' + sh.name : '') + dTxt + ' 💛'
     + (lastReg ? '\n' + regSummary(lastReg) : '');
   if (!name && !lastReg) waMsg = 'היי חני! נרשמתי לשבת ושילמתי השתתפות 💛 רוצה לאשר את ההגעה';
   return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(waMsg);
